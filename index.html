@@ -1,0 +1,935 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hari Hara — Indian Takeaway & Catering | Tienen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #e85d04;
+            --orange-light: #f48c06;
+            --yellow: #ffba08;
+            --cream: #fff8e7;
+            --dark: #1a1a1a;
+            --brown: #5c3d2e;
+            --gold: #d4a574;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, rgba(26,10,5,0.85) 0%, rgba(92,45,20,0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a574' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .stars {
+            color: var(--yellow);
+            font-size: 1.2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: white;
+            box-shadow: 0 4px 20px rgba(232,93,4,0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(232,93,4,0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .info-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--orange-light);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--orange);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--brown);
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--cream);
+            border-radius: 10px;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background: linear-gradient(to bottom, var(--cream), white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-category {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .menu-category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--cream);
+        }
+
+        .menu-category-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .menu-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--brown);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-info h4 {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .menu-item-info p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 1.1rem;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .menu-note {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: 10px;
+            color: var(--brown);
+            font-style: italic;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--dark);
+            color: white;
+            border-radius: 30px;
+            padding: 4rem;
+            margin: 0 auto 4rem;
+            max-width: 1200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: var(--orange);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .contact-detail div strong {
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-detail div span {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .hours-table {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .hours-table h4 {
+            margin-bottom: 1rem;
+            color: var(--orange-light);
+        }
+
+        .hour-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hour-row:last-child {
+            border-bottom: none;
+        }
+
+        .hour-row .closed {
+            color: #ff6b6b;
+        }
+
+        .hour-row .open {
+            color: #51cf66;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0f0f;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--orange-light);
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .info-bar {
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .contact-section {
+                padding: 2rem;
+                border-radius: 20px;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🌿 Authentic Indian Cuisine</div>
+            <h1>Hari Hara</h1>
+            <p class="hero-subtitle">Takeaway & Catering</p>
+            <div class="hero-rating">
+                <span class="stars">★★★★★</span>
+                <span>5.0 (10 reviews)</span>
+                <span style="opacity:0.6">|</span>
+                <span>€10–20</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="tel:+32484406151" class="btn btn-primary">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Order Now
+                </a>
+                <a href="#menu" class="btn btn-secondary">View Menu</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+        </div>
+    </header>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        <div class="info-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Aarschotsesteenweg 140, 3300 Tienen
+        </div>
+        <div class="info-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            0484 40 61 51
+        </div>
+        <div class="info-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Open Sat–Sun 12:00–22:00
+        </div>
+        <div class="info-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            LGBTQ+ Friendly
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header">
+            <h2>Our Story</h2>
+            <div class="divider"></div>
+            <p>Homemade Indian flavors in the heart of Tienen</p>
+        </div>
+        <div class="about">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80" alt="Indian spices and cooking">
+            </div>
+            <div class="about-content">
+                <h3>Welcome to Hari Hara</h3>
+                <p>Located on Aarschotsesteenweg in Tienen, Hari Hara is your local spot for authentic Indian takeaway and catering. We prepare every dish with fresh ingredients and traditional recipes passed down through generations.</p>
+                <p>Whether you're craving a quick lunch box, crispy samosas, or a rich curry, we've got you covered. Our food is made with love — just like homemade.</p>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">🥡</div>
+                        <span>Takeaway</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🚗</div>
+                        <span>Drive-in</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🛵</div>
+                        <span>Delivery</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎉</div>
+                        <span>Catering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <h2>Our Menu</h2>
+            <div class="divider"></div>
+            <p>Fresh, flavorful, and made to order</p>
+        </div>
+        <div class="menu-grid">
+            <!-- Main Course -->
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <div class="menu-category-icon">🍛</div>
+                    <h3>Main Course</h3>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Hari Hara Special Lunch Box</h4>
+                        <p>6 items — perfect meal deal</p>
+                    </div>
+                    <div class="menu-item-price">€12</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Aloo Gobi Curry</h4>
+                        <p>With fresh coriander</p>
+                    </div>
+                    <div class="menu-item-price">€10</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Palak Paneer</h4>
+                        <p>With cream</p>
+                    </div>
+                    <div class="menu-item-price">€10</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Veg Kofta</h4>
+                        <p>In tomato sauce</p>
+                    </div>
+                    <div class="menu-item-price">€8</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Hari Hara Special Kashmir Soya Curry</h4>
+                        <p>Chef's special</p>
+                    </div>
+                    <div class="menu-item-price">€15</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Special Soya & Potato Curry</h4>
+                        <p>Hearty vegetarian</p>
+                    </div>
+                    <div class="menu-item-price">€8</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Veg Fried Rice</h4>
+                        <p>Classic style</p>
+                    </div>
+                    <div class="menu-item-price">€10</div>
+                </div>
+            </div>
+
+            <!-- Snacks -->
+            <div class="menu-category">
+                <div class="menu-category-header">
+                    <div class="menu-category-icon">🥟</div>
+                    <h3>Snacks</h3>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Hari Hara Special Samosa</h4>
+                        <p>4 pieces</p>
+                    </div>
+                    <div class="menu-item-price">€10</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Paneer Pakora</h4>
+                        <p>2 pieces</p>
+                    </div>
+                    <div class="menu-item-price">€6</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Cabbage Pakora</h4>
+                        <p>5 pieces</p>
+                    </div>
+                    <div class="menu-item-price">€3</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Cauliflower Pakora</h4>
+                        <p>5 pieces</p>
+                    </div>
+                    <div class="menu-item-price">€4</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Eggplant Pakora</h4>
+                        <p>3 pieces</p>
+                    </div>
+                    <div class="menu-item-price">€5</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Potato Pakora</h4>
+                        <p>2 pieces</p>
+                    </div>
+                    <div class="menu-item-price">€5</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>French Fries</h4>
+                        <p>With sauce — per box</p>
+                    </div>
+                    <div class="menu-item-price">€3</div>
+                </div>
+            </div>
+        </div>
+        <div class="menu-note">
+            🌶️ All dishes are prepared fresh. Please inform us of any allergies. Prices subject to change.
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="section-header">
+            <h2>Gallery</h2>
+            <div class="divider"></div>
+            <p>A glimpse of our kitchen and flavors</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80" alt="Indian curry dish">
+                <div class="gallery-overlay"><span>Rich Curries</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80" alt="Samosas">
+                <div class="gallery-overlay"><span>Fresh Samosas</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80" alt="Indian spices">
+                <div class="gallery-overlay"><span>Authentic Spices</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80" alt="Indian thali">
+                <div class="gallery-overlay"><span>Special Thali</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Visit Us</h3>
+                <p>Come by for a warm meal or give us a call. We're happy to prepare your order for pickup or delivery.</p>
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Address</strong>
+                            <span>Aarschotsesteenweg 140<br>3300 Tienen, Belgium</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Phone / WhatsApp</strong>
+                            <span>+32 484 40 61 51</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <strong>Email</strong>
+                            <span>your.aarschothari@yahoo.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hours-table">
+                <h4>Opening Hours</h4>
+                <div class="hour-row">
+                    <span>Monday</span>
+                    <span class="closed">Closed</span>
+                </div>
+                <div class="hour-row">
+                    <span>Tuesday</span>
+                    <span class="closed">Closed</span>
+                </div>
+                <div class="hour-row">
+                    <span>Wednesday</span>
+                    <span class="closed">Closed</span>
+                </div>
+                <div class="hour-row">
+                    <span>Thursday</span>
+                    <span class="closed">Closed</span>
+                </div>
+                <div class="hour-row">
+                    <span>Friday</span>
+                    <span class="closed">Closed</span>
+                </div>
+                <div class="hour-row">
+                    <span>Saturday</span>
+                    <span class="open">12:00 – 22:00</span>
+                </div>
+                <div class="hour-row">
+                    <span>Sunday</span>
+                    <span class="open">12:00 – 22:00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Hari Hara Takeaway & Catering. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.6;">Made with ❤️ in Tienen</p>
+    </footer>
+
+</body>
+</html>'''
+
+with open('/mnt/agents/output/hari_hara_website.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("Website saved successfully!")
